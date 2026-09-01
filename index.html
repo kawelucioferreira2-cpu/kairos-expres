@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="developer" content="KLF TECH">
+    <meta name="author" content="KLF TECH - Soluções em Tecnologia & Software">
+    <meta name="copyright" content="KLF TECH">
+    <title>Kairós Gestão | KLF TECH</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Estilo Principal -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         TELA DE LOGIN / BLOQUEIO DE TELA
+         ========================================== -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="login-brand-logo">
+                <img src="assets/logo.png" alt="Kairós Logo" class="login-brand-logo-img">
+            </div>
+            <h2>KAIRÓS GESTÃO</h2>
+            <p>Sistema Profissional de Balcão & Moto Peças</p>
+
+            <form id="form-login">
+                <!-- Seleção rápida de perfil -->
+                <div class="login-quick-users">
+                    <div class="user-select-btn selected" id="login-btn-admin" onclick="selectLoginProfile('admin')">
+                        <strong>Administrador</strong>
+                        <div style="font-size: 10px; color: var(--text-muted);">Acesso Total</div>
+                    </div>
+                    <div class="user-select-btn" id="login-btn-balcao" onclick="selectLoginProfile('balcao')">
+                        <strong>Balconista</strong>
+                        <div style="font-size: 10px; color: var(--text-muted);">Atendimento & PDV</div>
+                    </div>
+                </div>
+
+                <input type="hidden" id="login-username" value="admin">
+
+                <div class="form-group" style="text-align: left;">
+                    <label class="form-label">Senha / PIN de Acesso:</label>
+                    <input type="password" id="login-pin" class="input-control" placeholder="••••••" required autocomplete="current-password" style="font-size: 20px; text-align: center; letter-spacing: 4px;">
+                </div>
+
+                <div id="login-error-msg" style="color: var(--color-danger); font-size: 12px; margin-bottom: 12px; display: none;">
+                    Senha incorreta! Tente novamente.
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 14px; font-weight: 800;">
+                    Entrar no Sistema
+                </button>
+            </form>
+
+            <div style="margin-top: 18px; text-align: center; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 12px;">
+                Projeto Oficial <strong>KLF TECH</strong> • Sistema Enterprise v2.5
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra Lateral de Navegação (Sidebar) -->
+    <aside id="sidebar">
+        <div class="brand-header">
+            <div class="brand-logo-container">
+                <img src="assets/logo.png" alt="Kairós Logo" class="brand-logo-img">
+            </div>
+            <div class="brand-info">
+                <h1>KAIRÓS</h1>
+                <span>MOTO PEÇAS</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a class="nav-link active" data-view="pdv" id="nav-pdv">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                    <span>PDV / Vendas</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" data-view="motoboys" id="nav-motoboys">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Motoboys</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" data-view="estoque" id="nav-estoque">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                    <span>Estoque de Peças</span>
+                </a>
+            </li>
+            <li class="admin-only">
+                <a class="nav-link" data-view="financeiro" id="nav-financeiro">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span>Financeiro & DRE</span>
+                </a>
+            </li>
+            <li class="admin-only">
+                <a class="nav-link" data-view="dashboard" id="nav-dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                    <span>Dashboard Geral</span>
+                </a>
+            </li>
+            <li class="admin-only">
+                <a class="nav-link" data-view="config" id="nav-config">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Configurações</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer" style="flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 16px;">
+            <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                <span id="sidebar-role-indicator" style="font-weight: 800; color: var(--brand-primary-dark); font-size: 11px; letter-spacing: 0.5px;">KLF TECH</span>
+                <span style="color: var(--color-success); font-weight: 700; font-size: 10px;">v2.5 Online</span>
+            </div>
+            <div style="font-size: 10px; color: var(--text-muted);">Projeto desenvolvido por <strong>KLF TECH</strong></div>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main id="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+                <div class="page-title-area">
+                    <h2>Kairós Gestão</h2>
+                    <p>Controle de Vendas de Motoboys, Estoque & Balcão</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <!-- Badge de Usuário Logado -->
+                <div class="user-badge-header">
+                    <span id="user-display-name" style="font-size: 13px; font-weight: 700;">Admin</span>
+                    <span id="user-display-role" class="user-role-tag admin">Administrador</span>
+                    <button class="btn-icon" title="Bloquear / Trocar de Usuário" onclick="logoutUser()" style="width: 26px; height: 26px; font-size: 11px; margin-left: 2px;">
+                        Sair
+                    </button>
+                </div>
+                <button class="btn btn-primary" onclick="switchView('pdv')">
+                    + Nova Venda
+                </button>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             VIEW 1: PDV / REGISTRAR VENDA
+             ========================================== -->
+        <section id="view-pdv" class="view-section active">
+            <div class="pdv-layout">
+                <!-- Painel Esquerdo: Catálogo & Busca de Peças -->
+                <div class="pdv-catalog-panel">
+                    <div class="catalog-search-bar">
+                        <div class="search-input-wrapper" style="flex-grow: 1;">
+                            <span class="search-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                            <input type="text" id="pdv-product-search" class="input-control" placeholder="Buscar por código, nome da peça, categoria...">
+                        </div>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; cursor: pointer; color: #854d0e; background: #fef9c3; padding: 0 12px; border-radius: var(--radius-md); border: 1px solid #fde047;">
+                            <input type="checkbox" id="pdv-price-toggle" checked style="accent-color: var(--brand-primary); width: 16px; height: 16px;">
+                            Preço Motoboy
+                        </label>
+                    </div>
+
+                    <!-- Categorias -->
+                    <div class="catalog-categories" id="pdv-categories-container">
+                        <!-- Categorias dinâmicas aqui -->
+                    </div>
+
+                    <!-- Grid de Produtos -->
+                    <div class="products-grid" id="pdv-products-grid">
+                        <!-- Produtos renderizados dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Painel Direito: Carrinho, Seleção do Motoboy e Checkout -->
+                <div class="pdv-checkout-panel">
+                    <!-- Seleção do Motoboy -->
+                    <div class="checkout-motoboy-select">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="form-label" style="margin-bottom: 0;">Motoboy Comprador:</label>
+                            <button type="button" id="btn-clear-pdv-motoboy" class="btn-clear-motoboy hidden" title="Remover motoboy e voltar para venda Balcão">
+                                Limpar / Balcão
+                            </button>
+                        </div>
+                        <div class="searchable-motoboy-wrapper">
+                            <input type="text" id="pdv-motoboy-search-input" class="input-control" placeholder="Digite nome, CPF, placa ou apelido..." autocomplete="off">
+                            <select id="pdv-motoboy-select" class="select-control hidden">
+                                <!-- Opções sincronizadas aqui -->
+                            </select>
+                            <div id="pdv-motoboy-dropdown" class="searchable-motoboy-dropdown hidden">
+                                <!-- Resultados dinâmicos -->
+                            </div>
+                        </div>
+                        <div id="pdv-motoboy-badge-container">
+                            <!-- Card do Motoboy selecionado -->
+                        </div>
+                    </div>
+
+                    <!-- Lista de Itens no Carrinho -->
+                    <div class="cart-items-container" id="pdv-cart-items">
+                        <!-- Itens do carrinho aqui -->
+                    </div>
+
+                    <!-- Resumo Financeiro & Finalização -->
+                    <div class="checkout-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="pdv-cart-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>TOTAL:</span>
+                            <span class="val" id="pdv-cart-total">R$ 0,00</span>
+                        </div>
+
+                        <!-- Forma de Registro/Pagamento -->
+                        <div style="margin-top: 6px;">
+                            <label class="form-label">Condição de Pagamento:</label>
+                            <div class="payment-mode-selector">
+                                <button type="button" class="pay-btn-option active" id="pdv-pay-prazo">
+                                    <span>CONTA / A PRAZO</span>
+                                    <span style="font-size: 10px; color: var(--text-muted);">Débito no Motoboy</span>
+                                </button>
+                                <button type="button" class="pay-btn-option" id="pdv-pay-vista">
+                                    <span>À VISTA</span>
+                                    <span style="font-size: 10px; color: var(--text-muted);">PIX / Dinheiro / Cartão</span>
+                                </button>
+                            </div>
+
+                            <!-- Opções À Vista -->
+                            <div id="pdv-vista-options" class="hidden" style="margin-top: 8px;">
+                                <select id="pdv-select-forma-vista" class="select-control">
+                                    <option value="pix">PIX (Instantâneo)</option>
+                                    <option value="dinheiro">Dinheiro em Espécie</option>
+                                    <option value="cartao_debito">Cartão de Débito</option>
+                                    <option value="cartao_credito">Cartão de Crédito</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Observações -->
+                        <input type="text" id="pdv-sale-obs" class="input-control" placeholder="Observações (opcional)" style="font-size: 12px; padding: 6px 10px;">
+
+                        <!-- Botão Finalizar -->
+                        <button type="button" id="btn-finalize-sale" class="btn-finalize-sale" disabled>
+                            FINALIZAR VENDA & COMPROVANTE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: GESTÃO DE MOTOBOYS
+             ========================================== -->
+        <section id="view-motoboys" class="view-section">
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Motoboys Cadastrados</h3>
+                    <div class="card-actions">
+                        <div class="search-input-wrapper">
+                            <span class="search-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                            <input type="text" id="search-motoboys-input" class="input-control" placeholder="Buscar motoboy, placa, zap...">
+                        </div>
+                        <button class="btn btn-primary" onclick="openNewMotoboyModal()">
+                            + Novo Motoboy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Motoboy / Apelido</th>
+                                <th>Placa / Moto</th>
+                                <th>WhatsApp / CPF</th>
+                                <th>Saldo Devedor</th>
+                                <th>Limite</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="motoboys-table-tbody">
+                            <!-- Dados dos motoboys -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 3: ESTOQUE DE PEÇAS
+             ========================================== -->
+        <section id="view-estoque" class="view-section">
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Catálogo & Estoque de Peças</h3>
+                    <div class="card-actions">
+                        <div class="search-input-wrapper">
+                            <span class="search-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                            <input type="text" id="search-stock-input" class="input-control" placeholder="Buscar peça, código, marca...">
+                        </div>
+                        <button class="btn btn-primary admin-only" onclick="openNewProductModal()">
+                            + Nova Peça
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Código / SKU</th>
+                                <th>Descrição da Peça</th>
+                                <th>Categoria</th>
+                                <th class="admin-only">Custo</th>
+                                <th>Preço Balcão</th>
+                                <th>Preço Motoboy</th>
+                                <th>Estoque</th>
+                                <th style="text-align: right;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stock-table-tbody">
+                            <!-- Dados do estoque -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 4: FINANCEIRO, LUCRO & CONTAS A RECEBER (Admin)
+             ========================================== -->
+        <section id="view-financeiro" class="view-section admin-only">
+            <!-- Barra Superior de Controle & Relatórios -->
+            <div class="fin-header-toolbar">
+                <div class="fin-period-filter">
+                    <span class="fin-filter-label">Período:</span>
+                    <button type="button" class="fin-period-btn active" data-period="all" onclick="changeFinPeriod('all')">Todo o Histórico</button>
+                    <button type="button" class="fin-period-btn" data-period="month" onclick="changeFinPeriod('month')">Este Mês</button>
+                    <button type="button" class="fin-period-btn" data-period="7days" onclick="changeFinPeriod('7days')">Últimos 7 Dias</button>
+                    <button type="button" class="fin-period-btn" data-period="today" onclick="changeFinPeriod('today')">Hoje</button>
+                </div>
+                <div class="fin-action-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="printAccountsReceivableReport()" title="Imprimir lista completa de contas a receber">
+                        Imprimir Contas a Receber (PDF)
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="printFinancialProfitReport()" title="Imprimir DRE e relatório financeiro de lucro">
+                        Relatório de Lucro & DRE (PDF)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards Financeiros & Lucro Real -->
+            <div class="stats-grid-6">
+                <!-- 1. Faturamento Total -->
+                <div class="stat-card primary">
+                    <div class="stat-header">
+                        <span class="stat-title">Faturamento Total</span>
+                        <div class="stat-icon-wrapper">R$</div>
+                    </div>
+                    <div class="stat-value" id="fin-total-vendas">R$ 0,00</div>
+                    <div class="stat-desc" id="fin-vendas-desc">Total de vendas no período</div>
+                </div>
+
+                <!-- 2. Custo Total das Mercadorias (CMV) -->
+                <div class="stat-card warning">
+                    <div class="stat-header">
+                        <span class="stat-title">Custo das Peças (CMV)</span>
+                        <div class="stat-icon-wrapper">UN</div>
+                    </div>
+                    <div class="stat-value" id="fin-total-custo">R$ 0,00</div>
+                    <div class="stat-desc">Custo de compra das mercadorias</div>
+                </div>
+
+                <!-- 3. Lucro Bruto Real -->
+                <div class="stat-card success" style="border: 2px solid #86efac;">
+                    <div class="stat-header">
+                        <span class="stat-title">Lucro Líquido Real</span>
+                        <div class="stat-icon-wrapper">%</div>
+                    </div>
+                    <div class="stat-value" id="fin-lucro-bruto" style="color: var(--color-success);">R$ 0,00</div>
+                    <div class="stat-desc" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Faturamento - Custos</span>
+                        <span class="badge-profit" id="fin-margem-lucro">0% margem</span>
+                    </div>
+                </div>
+
+                <!-- 4. Recebido em Caixa -->
+                <div class="stat-card success">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Recebido (Caixa)</span>
+                        <div class="stat-icon-wrapper">CX</div>
+                    </div>
+                    <div class="stat-value" id="fin-total-recebido">R$ 0,00</div>
+                    <div class="stat-desc">À vista (PIX/Dinheiro) + Baixas</div>
+                </div>
+
+                <!-- 5. Total a Receber (Fiado) -->
+                <div class="stat-card danger">
+                    <div class="stat-header">
+                        <span class="stat-title">Total a Receber (Fiado)</span>
+                        <div class="stat-icon-wrapper">AR</div>
+                    </div>
+                    <div class="stat-value" id="fin-total-receber">R$ 0,00</div>
+                    <div class="stat-desc">Débitos pendentes dos motoboys</div>
+                </div>
+
+                <!-- 6. Ticket Médio -->
+                <div class="stat-card primary">
+                    <div class="stat-header">
+                        <span class="stat-title">Ticket Médio / Venda</span>
+                        <div class="stat-icon-wrapper">TM</div>
+                    </div>
+                    <div class="stat-value" id="fin-ticket-medio">R$ 0,00</div>
+                    <div class="stat-desc" id="fin-total-pedidos-desc">0 vendas concluídas</div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Curva Financeira: Evolução de Faturamento, Custos e Lucro -->
+            <div class="content-card">
+                <div class="card-header-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h3 style="display: flex; align-items: center; gap: 8px;">
+                            Curva Gráfica de Desempenho & Lucro
+                        </h3>
+                        <div style="font-size: 12px; color: var(--text-muted);">Evolução temporal comparativa entre Faturamento, Custo das Peças (CMV) e Lucro Líquido Real</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span style="font-size: 12px; font-weight: 700; color: #854d0e; background: #fef9c3; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid #fef08a;" id="fin-chart-period-badge">Período: Todo o Histórico</span>
+                    </div>
+                </div>
+                <div style="padding: 16px 20px; height: 320px; position: relative;">
+                    <canvas id="fin-evolution-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tabela de Motoboys em Débito (Contas a Receber) -->
+            <div class="content-card">
+                <div class="card-header-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h3>Contas a Receber (Motoboys em Débito)</h3>
+                        <div style="font-size: 12px; color: var(--text-muted);">Acompanhe e cobre todos os valores em aberto dos parceiros</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text" id="fin-debtor-search" class="input-control" placeholder="Filtrar por motoboy ou placa..." style="padding: 6px 12px; font-size: 12px; width: 240px;" oninput="filterDebtorsTable(this.value)">
+                        <button type="button" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="printAccountsReceivableReport()">
+                            Imprimir Lista
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Motoboy / Parceiro</th>
+                                <th>CPF / Documento</th>
+                                <th>Placa / Moto</th>
+                                <th>WhatsApp</th>
+                                <th>Saldo Devedor</th>
+                                <th>Limite Total</th>
+                                <th>Limite Disp.</th>
+                                <th style="text-align: right;">Ações de Cobrança</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fin-debtors-tbody">
+                            <!-- Linhas de devedores -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tabela de Lucratividade por Produto / Peça -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Demonstrativo de Lucro por Peça / Produto</h3>
+                    <div style="font-size: 12px; color: var(--text-muted);">Demonstrativo de lucratividade de cada produto no período selecionado</div>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Produto / Peça</th>
+                                <th>Categoria</th>
+                                <th style="text-align: center;">Qtd Vendida</th>
+                                <th style="text-align: right;">Preço Médio</th>
+                                <th style="text-align: right;">Custo Unit.</th>
+                                <th style="text-align: right;">Faturamento</th>
+                                <th style="text-align: right;">Custo Total</th>
+                                <th style="text-align: right; color: var(--color-success);">Lucro Real (R$)</th>
+                                <th style="text-align: center;">Margem %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fin-profit-products-tbody">
+                            <!-- Linhas de lucro de produtos -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Histórico de Pagamentos e Quitações -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Histórico de Pagamentos e Quitações Recentes</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Data / Hora</th>
+                                <th>Motoboy</th>
+                                <th>Valor Quitado</th>
+                                <th>Forma de Pagamento</th>
+                                <th>Observação / Comprovante</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fin-payments-tbody">
+                            <!-- Pagamentos -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container Especial para Impressão de Relatórios Financeiros (PDF) -->
+        <div id="financial-print-area" class="print-only">
+            <!-- Conteúdo de impressão gerado dinamicamente -->
+        </div>
+
+        <!-- ==========================================
+             VIEW 5: DASHBOARD GERAL (Admin)
+             ========================================== -->
+        <section id="view-dashboard" class="view-section admin-only">
+            <!-- Cards de Métricas -->
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-header">
+                        <span class="stat-title">Vendas de Hoje</span>
+                        <div class="stat-icon-wrapper">VD</div>
+                    </div>
+                    <div class="stat-value" id="dash-today-sales">R$ 0,00</div>
+                    <div class="stat-desc">Total faturado no dia de hoje</div>
+                </div>
+
+                <div class="stat-card danger">
+                    <div class="stat-header">
+                        <span class="stat-title">Saldo a Receber</span>
+                        <div class="stat-icon-wrapper">AR</div>
+                    </div>
+                    <div class="stat-value" id="dash-total-debt">R$ 0,00</div>
+                    <div class="stat-desc">Contas pendentes de motoboys</div>
+                </div>
+
+                <div class="stat-card success">
+                    <div class="stat-header">
+                        <span class="stat-title">Motoboys Parceiros</span>
+                        <div class="stat-icon-wrapper">MB</div>
+                    </div>
+                    <div class="stat-value" id="dash-total-motoboys">0</div>
+                    <div class="stat-desc">Cadastrados no sistema</div>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-header">
+                        <span class="stat-title">Estoque Baixo</span>
+                        <div class="stat-icon-wrapper">AL</div>
+                    </div>
+                    <div class="stat-value" id="dash-low-stock">0</div>
+                    <div class="stat-desc">Peças abaixo do estoque mínimo</div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Vendas -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Vendas dos Últimos 7 Dias</h3>
+                </div>
+                <div style="padding: 20px; height: 260px;">
+                    <canvas id="dash-sales-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Vendas Recentes -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Últimas Vendas Registradas</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Nº Pedido</th>
+                                <th>Data/Hora</th>
+                                <th>Cliente / Motoboy</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Comprovante</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-recent-sales-tbody">
+                            <!-- Vendas recentes -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 6: CONFIGURAÇÕES & DADOS DA LOJA
+             ========================================== -->
+        <section id="view-config" class="view-section admin-only">
+            <!-- Dados da Loja -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Dados da Loja & Comprovante</h3>
+                </div>
+                <div style="padding: 24px;">
+                    <form id="form-settings">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Nome da Moto Peças:</label>
+                                <input type="text" id="cfg-nome-empresa" class="input-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Slogan / Subtítulo:</label>
+                                <input type="text" id="cfg-slogan" class="input-control">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-3">
+                            <div class="form-group">
+                                <label class="form-label">CNPJ:</label>
+                                <input type="text" id="cfg-cnpj" class="input-control">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefone / WhatsApp da Loja:</label>
+                                <input type="text" id="cfg-telefone" class="input-control">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tipo de Chave PIX:</label>
+                                <select id="cfg-tipo-pix" class="select-control">
+                                    <option value="CNPJ">CNPJ</option>
+                                    <option value="E-mail">E-mail</option>
+                                    <option value="Celular">Celular</option>
+                                    <option value="Chave Aleatória">Chave Aleatória</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Chave PIX (Para receber dos motoboys):</label>
+                                <input type="text" id="cfg-chave-pix" class="input-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Cidade / UF:</label>
+                                <input type="text" id="cfg-cidade" class="input-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Endereço Completo:</label>
+                            <input type="text" id="cfg-endereco" class="input-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+                            Salvar Configurações
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Senhas de Acesso -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Senhas de Acesso & Perfis de Usuário</h3>
+                </div>
+                <div style="padding: 24px;">
+                    <div class="form-grid-2">
+                        <div style="background-color: #f8fafc; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <strong>Administrador</strong>
+                                <span class="user-role-tag admin">Acesso Total</span>
+                            </div>
+                            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Usuário: <code>admin</code></p>
+                            <div class="form-group">
+                                <label class="form-label">Nova Senha / PIN Admin:</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="password" id="pin-admin-input" class="input-control" placeholder="Nova senha">
+                                    <button class="btn btn-secondary" onclick="updatePin('usr_admin', 'pin-admin-input')">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background-color: #f8fafc; padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <strong>Balconista / Atendente</strong>
+                                <span class="user-role-tag balconista">Apenas Balcão</span>
+                            </div>
+                            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Usuário: <code>balcao</code></p>
+                            <div class="form-group">
+                                <label class="form-label">Nova Senha / PIN Balcão:</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="password" id="pin-balcao-input" class="input-control" placeholder="Nova senha">
+                                    <button class="btn btn-secondary" onclick="updatePin('usr_balcao', 'pin-balcao-input')">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integração Nuvem / Acesso Remoto -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Conexão em Nuvem & Acesso no Celular</h3>
+                    <span class="cloud-status-badge">Nuvem Pronta para Sincronizar</span>
+                </div>
+                <div style="padding: 24px;">
+                    <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 13px;">
+                        Para acessar o sistema do seu celular ou em mais computadores simultaneamente, você pode conectar uma API em Nuvem (Firebase, Supabase ou Servidor Hostinger):
+                    </p>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">URL da API / Banco de Dados na Nuvem:</label>
+                            <input type="text" id="cfg-cloud-url" class="input-control" placeholder="https://sua-api.firebaseio.com ou Hostinger">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Chave de Acesso / API Key:</label>
+                            <input type="password" id="cfg-cloud-key" class="input-control" placeholder="Chave de segurança da nuvem">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 8px;">
+                        <button type="button" class="btn btn-primary" onclick="saveCloudConfig()">
+                            Salvar Conexão de Nuvem
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="exportBackup()">
+                            Baixar Cópia dos Dados
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segurança & Backup de Dados -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Segurança & Backup dos Dados</h3>
+                </div>
+                <div style="padding: 24px;">
+                    <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 13px;">
+                        Exporte uma cópia completa de todos os motoboys, estoque, vendas e contas a qualquer momento.
+                    </p>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                        <button type="button" id="btn-export-backup" class="btn btn-primary">
+                            Baixar Backup Completo (JSON)
+                        </button>
+                        <button type="button" id="btn-import-backup" class="btn btn-secondary">
+                            Restaurar Backup
+                        </button>
+                        <input type="file" id="input-import-file" style="display: none;" accept=".json">
+
+                        <button type="button" id="btn-reset-demo" class="btn btn-danger" style="margin-left: auto;">
+                            Restaurar Dados Iniciais
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs de Auditoria & Segurança -->
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h3>Trilha de Auditoria & Logs de Segurança</h3>
+                    <button class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px;" onclick="renderAuditLogs()">
+                        Atualizar Logs
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table" style="font-size: 12px;">
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Ação / Evento</th>
+                                <th>Usuário</th>
+                                <th>Perfil</th>
+                                <th>Detalhes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="security-audit-logs-tbody">
+                            <!-- Logs renderizados via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Registro do Projeto & Licença de Software KLF TECH -->
+            <div class="content-card" style="border: 1px solid #fef08a; background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);">
+                <div class="card-header-bar" style="background: transparent;">
+                    <div>
+                        <h3 style="color: var(--brand-primary-dark); display: flex; align-items: center; gap: 8px;">
+                            Registro do Projeto • KLF TECH
+                        </h3>
+                        <div style="font-size: 12px; color: var(--text-muted);">Informações oficiais de desenvolvimento, direitos e licenciamento</div>
+                    </div>
+                    <span style="font-size: 11px; font-weight: 800; background: #ca8a04; color: #ffffff; padding: 4px 10px; border-radius: var(--radius-sm);">KLF TECH ENTERPRISE</span>
+                </div>
+                <div style="padding: 20px 24px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; font-size: 13px;">
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Empresa Desenvolvedora</div>
+                            <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">KLF TECH</div>
+                            <div style="font-size: 11px; color: var(--brand-primary-dark);">Engenharia de Software & Automação</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Nome do Projeto</div>
+                            <div style="font-weight: 700; color: var(--text-main);">Kairós Gestão & PDV</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Moto Peças & Atendimento a Motoboys</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Versão Oficial</div>
+                            <div style="font-weight: 700; color: var(--text-main);">v2.5 Professional</div>
+                            <div style="font-size: 11px; color: var(--color-success); font-weight: 600;">Status: Ativo & Operacional</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Licenciamento</div>
+                            <div style="font-weight: 700; color: var(--text-main);">Licença Exclusiva Kairós</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">© 2026 KLF TECH. Todos os direitos reservados.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         MODAIS DO SISTEMA
+         ========================================================================== -->
+
+    <!-- Modal 1: Cadastro / Edição de Motoboy -->
+    <div id="modal-motoboy" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-motoboy-title">Cadastrar Novo Motoboy</h3>
+                <button class="btn-close-modal" onclick="closeModal('modal-motoboy')">✕</button>
+            </div>
+            <form id="form-motoboy">
+                <div class="modal-body">
+                    <input type="hidden" id="motoboy-id">
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Nome Completo: *</label>
+                            <input type="text" id="motoboy-nome" class="input-control" placeholder="Ex: Lucas Silva" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Apelido: *</label>
+                            <input type="text" id="motoboy-apelido" class="input-control" placeholder="Ex: Luquinhas">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">WhatsApp (DDD + Número): *</label>
+                            <input type="text" id="motoboy-whatsapp" class="input-control" placeholder="Ex: 11987654321" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CPF (Opcional):</label>
+                            <input type="text" id="motoboy-cpf" class="input-control" placeholder="000.000.000-00">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Placa da Moto: *</label>
+                            <input type="text" id="motoboy-placa" class="input-control" placeholder="Ex: ABC1D23" style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Modelo / Ano da Moto:</label>
+                            <input type="text" id="motoboy-modelo" class="input-control" placeholder="Ex: Honda CG 160 Fan 2022">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Limite de Crédito / Fiado Autorizado (R$):</label>
+                        <input type="number" step="0.01" id="motoboy-limite" class="input-control" value="350.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Observações (Ex: Acerta todo sábado):</label>
+                        <textarea id="motoboy-obs" class="input-control" rows="2" placeholder="Notas sobre o motoboy..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-motoboy')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Motoboy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Cadastro / Edição de Peça / Produto -->
+    <div id="modal-product" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-product-title">Cadastrar Nova Peça</h3>
+                <button class="btn-close-modal" onclick="closeModal('modal-product')">✕</button>
+            </div>
+            <form id="form-product">
+                <div class="modal-body">
+                    <input type="hidden" id="product-id">
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Código / SKU:</label>
+                            <input type="text" id="product-codigo" class="input-control" placeholder="Ex: OLEO-20W50-MOBIL">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Categoria:</label>
+                            <select id="product-categoria" class="select-control">
+                                <option value="Óleos & Lubrificantes">Óleos & Lubrificantes</option>
+                                <option value="Freios">Freios (Pastilhas / Lonas)</option>
+                                <option value="Transmissão / Relação">Transmissão / Relação</option>
+                                <option value="Pneus & Câmaras">Pneus & Câmaras</option>
+                                <option value="Elétrica & Ignição">Elétrica & Ignição (Velas / Baterias)</option>
+                                <option value="Cabos & Comandos">Cabos & Comandos</option>
+                                <option value="Acessórios & Utilidades">Acessórios & Utilidades</option>
+                                <option value="Motor">Motor & Mecânica</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Descrição / Nome da Peça: *</label>
+                        <input type="text" id="product-nome" class="input-control" placeholder="Ex: Pastilha de Freio Cobreq Titan 160 Dianteira" required>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label">Preço de Custo (R$):</label>
+                            <input type="number" step="0.01" id="product-custo" class="input-control" value="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preço Balcão (R$): *</label>
+                            <input type="number" step="0.01" id="product-venda" class="input-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preço Motoboy (R$): *</label>
+                            <input type="number" step="0.01" id="product-motoboy" class="input-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label">Estoque Atual:</label>
+                            <input type="number" id="product-estoque" class="input-control" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Estoque Mínimo (Alerta):</label>
+                            <input type="number" id="product-estoque-min" class="input-control" value="3">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Unidade:</label>
+                            <input type="text" id="product-unidade" class="input-control" value="UN">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-product')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Peça</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Comprovante de Compra (Print & WhatsApp) -->
+    <div id="modal-receipt" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Venda Registrada com Sucesso</h3>
+                <button class="btn-close-modal" onclick="closeModal('modal-receipt')">✕</button>
+            </div>
+            <div class="modal-body" style="background-color: #f8fafc; text-align: center;">
+                <div id="receipt-print-area">
+                    <div class="receipt-preview-box" id="receipt-preview-content">
+                        <!-- Conteúdo do Cupom renderizado via JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="justify-content: space-between;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-receipt')">Fechar</button>
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" id="btn-receipt-print" class="btn btn-secondary">
+                        Imprimir Recibo
+                    </button>
+                    <button type="button" id="btn-receipt-whatsapp" class="btn btn-whatsapp">
+                        Enviar no WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Extrato da Conta Corrente do Motoboy -->
+    <div id="modal-statement" class="modal-backdrop">
+        <div class="modal-card large">
+            <div class="modal-header">
+                <div>
+                    <h3 id="stmt-motoboy-nome">Extrato do Motoboy</h3>
+                    <span style="font-size: 12px; color: var(--text-muted);">Placa: <strong id="stmt-motoboy-placa">---</strong> | Saldo Devedor: <strong style="color: var(--color-danger);" id="stmt-motoboy-saldo">R$ 0,00</strong></span>
+                </div>
+                <button class="btn-close-modal" onclick="closeModal('modal-statement')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 20px;">
+                    <h4 style="font-size: 14px; margin-bottom: 8px; color: #854d0e;">Histórico de Compras</h4>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Nº Pedido</th>
+                                    <th>Data</th>
+                                    <th>Itens</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right;">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stmt-sales-tbody">
+                                <!-- Compras -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 14px; margin-bottom: 8px; color: var(--color-success);">Histórico de Pagamentos Efetuados</h4>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Valor Quitado</th>
+                                    <th>Forma</th>
+                                    <th>Observação</th>
+                                    <th style="text-align: right;">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stmt-payments-tbody">
+                                <!-- Pagamentos -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="justify-content: space-between;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-statement')">Fechar</button>
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" id="stmt-btn-quitar" class="btn btn-primary">
+                        Receber Pagamento / Quitar
+                    </button>
+                    <button type="button" id="stmt-btn-whatsapp" class="btn btn-whatsapp">
+                        Enviar Cobrança no WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Registro de Pagamento / Quitação de Débito -->
+    <div id="modal-payment" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Receber Pagamento / Abater Dívida</h3>
+                <button class="btn-close-modal" onclick="closeModal('modal-payment')">✕</button>
+            </div>
+            <form id="form-payment">
+                <div class="modal-body">
+                    <input type="hidden" id="pay-motoboy-id">
+
+                    <div style="padding: 12px; background: #fef9c3; border: 1px solid #fde047; border-radius: var(--radius-md); margin-bottom: 16px;">
+                        <div style="font-size: 11px; color: #854d0e; text-transform: uppercase; font-weight: 700;">Motoboy:</div>
+                        <div style="font-size: 15px; font-weight: 800; color: #0f172a;" id="pay-motoboy-nome">Lucas Silva</div>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Dívida Atual: <strong style="color: var(--color-danger); font-size: 14px;" id="pay-saldo-atual">R$ 0,00</strong></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Valor do Pagamento (R$): *</label>
+                        <input type="number" step="0.01" id="pay-valor" class="input-control" required style="font-size: 18px; font-weight: bold; color: var(--color-success);">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Forma de Pagamento:</label>
+                        <select id="pay-forma" class="select-control">
+                            <option value="pix">PIX</option>
+                            <option value="dinheiro">Dinheiro</option>
+                            <option value="cartao_debito">Cartão de Débito</option>
+                            <option value="cartao_credito">Cartão de Crédito</option>
+                            <option value="transferencia">Transferência Bancária</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Observação / Comprovante:</label>
+                        <input type="text" id="pay-obs" class="input-control" placeholder="Ex: Acerto parcial da semana">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-payment')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" style="background: #16a34a; color: #ffffff; border-color: #15803d;">
+                        Confirmar Recebimento
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 6: Editar Venda Realizada / Alterar Itens, Qtds, Preços e Valores -->
+    <div id="modal-edit-sale" class="modal-backdrop">
+        <div class="modal-card large">
+            <div class="modal-header">
+                <div>
+                    <h3 id="edit-sale-title">Editar Venda</h3>
+                    <span style="font-size: 12px; color: var(--text-muted);" id="edit-sale-subtitle">Alteração de itens, quantidades e valores</span>
+                </div>
+                <button class="btn-close-modal" onclick="closeModal('modal-edit-sale')">✕</button>
+            </div>
+            <form id="form-edit-sale" onsubmit="event.preventDefault(); saveEditedSale();">
+                <input type="hidden" id="edit-sale-id">
+                <div class="modal-body">
+                    <div style="padding: 12px; background: #fef9c3; border: 1px solid #fde047; border-radius: var(--radius-md); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <div style="font-size: 11px; color: #854d0e; text-transform: uppercase; font-weight: 700;">Cliente / Motoboy:</div>
+                            <div style="font-size: 15px; font-weight: 800; color: #0f172a;" id="edit-sale-motoboy-nome">Lucas Silva</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);" id="edit-sale-data-badge">Data: 26/08/2026</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 11px; color: #854d0e; text-transform: uppercase; font-weight: 700;">Tipo Pagamento:</div>
+                            <span id="edit-sale-tipo-badge" class="status-pill pendente" style="font-size: 12px;">Conta Fiado</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="font-size: 14px; font-weight: 700; color: var(--text-primary);">Itens da Venda</h4>
+                        <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="addEmptyItemToEditSale()">
+                            + Adicionar Outra Peça
+                        </button>
+                    </div>
+
+                    <div class="table-responsive" style="margin-bottom: 16px;">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 220px;">Produto / Peça</th>
+                                    <th style="width: 110px; text-align: center;">Quantidade</th>
+                                    <th style="width: 140px; text-align: right;">Preço Unit. (R$)</th>
+                                    <th style="width: 130px; text-align: right;">Subtotal</th>
+                                    <th style="width: 70px; text-align: center;">Remover</th>
+                                </tr>
+                            </thead>
+                            <tbody id="edit-sale-items-tbody">
+                                <!-- Linhas de itens editáveis -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="form-grid-2" style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label class="form-label">Desconto Adicional (R$):</label>
+                            <input type="number" step="0.01" id="edit-sale-desconto" class="input-control" value="0.00" oninput="recalculateEditSaleTotal()">
+                        </div>
+                        <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px; text-align: right;">
+                            <div style="font-size: 12px; color: var(--text-secondary);">Novo Total da Venda:</div>
+                            <div style="font-size: 24px; font-weight: 800; color: var(--color-success);" id="edit-sale-total-display">R$ 0,00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="justify-content: space-between;">
+                    <button type="button" class="btn btn-danger" id="edit-sale-btn-delete" onclick="deleteSaleFromEditModal()">
+                        Excluir / Cancelar Venda
+                    </button>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-edit-sale')">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts da Aplicação -->
+    <script src="js/security.js?v=2.0"></script>
+    <script src="js/db.js?v=2.0"></script>
+    <script src="js/app.js?v=2.0"></script>
+</body>
+</html>
