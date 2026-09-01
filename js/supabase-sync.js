@@ -158,17 +158,31 @@
   }
 
   // ---------------------------------------------------------------------- login
+  /**
+   * O login NAO bloqueia o sistema.
+   *
+   * Sincronizar e uma melhoria; nao pode virar impedimento. Se o operador nao
+   * entrar — ou se o Supabase estiver fora —, o sistema segue funcionando com
+   * os dados do proprio navegador, exatamente como antes. Uma tela de login
+   * travando o balcao seria trocar um problema por outro.
+   */
   function pedirLogin(erro) {
     var d = tela(
       "Kairós Gestão",
-      '<p style="opacity:.8;margin:0 0 16px">Entre para acessar os dados compartilhados.</p>' +
+      '<p style="opacity:.8;margin:0 0 16px">Entre para trabalhar com os dados ' +
+      "compartilhados entre os operadores.</p>" +
       (erro ? '<p style="color:#fca5a5;margin:0 0 12px">' + erro + "</p>" : "") +
       '<input id="ks-email" type="email" placeholder="e-mail" autocomplete="username" ' +
       'style="width:100%;padding:10px;margin:0 0 8px;border-radius:6px;border:0">' +
       '<input id="ks-senha" type="password" placeholder="senha" autocomplete="current-password" ' +
       'style="width:100%;padding:10px;margin:0 0 12px;border-radius:6px;border:0">' +
       '<button id="ks-entrar" style="width:100%;padding:10px;border:0;border-radius:6px;' +
-      'background:#f59e0b;color:#0f172a;font-weight:700;cursor:pointer">Entrar</button>'
+      'background:#f59e0b;color:#0f172a;font-weight:700;cursor:pointer">Entrar</button>' +
+      '<button id="ks-offline" style="width:100%;padding:9px;margin-top:10px;' +
+      "background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:6px;" +
+      'cursor:pointer">Continuar sem sincronizar</button>' +
+      '<p style="opacity:.55;font-size:12px;margin:12px 0 0">Sem sincronizar, os dados ' +
+      "ficam só neste navegador e não são vistos pelos outros operadores.</p>"
     );
 
     var entrar = function () {
@@ -186,6 +200,10 @@
     d.querySelector("#ks-entrar").addEventListener("click", entrar);
     d.querySelector("#ks-senha").addEventListener("keydown", function (e) {
       if (e.key === "Enter") entrar();
+    });
+    d.querySelector("#ks-offline").addEventListener("click", function () {
+      fecharTela();
+      aviso("Modo local: dados só neste navegador", "#92400e");
     });
   }
 
